@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lumora — Premium Messaging</title>
+    <meta name="theme-color" content="#080D1A" />
+    <meta
+      name="description"
+      content="Lumora is a premium, frontend-only messaging experience: direct chats, group spaces, rich reactions, shared media and local notifications — fully persisted in your browser."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="application-name" content="Lumora" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Lumora" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lumora — Premium Messaging" />
+    <meta
+      property="og:description"
+      content="A calm, fast messaging demo with groups, reactions, shared media and local persistence. No backend required."
+    />
+    <meta property="og:image" content="/favicon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Lumora — Premium Messaging" />
+    <meta
+      name="twitter:description"
+      content="A calm, fast messaging demo with groups, reactions, shared media and local persistence."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <!-- Applies the saved theme before first paint so there is no dark→light flash. -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("lumora.ui.v1");
+          var theme = raw ? (JSON.parse(raw).state || {}).theme : "dark";
+          var dark = theme === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : theme !== "light";
+          document.documentElement.classList.toggle("light", !dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {
+          /* ignore */
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <noscript>Lumora is a JavaScript app — please enable JavaScript to use the messenger.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

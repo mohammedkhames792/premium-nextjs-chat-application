@@ -1,0 +1,12 @@
+{
+  "name": "Lumora — Premium Messaging",
+  "short_name": "Lumora",
+  "description": "A premium, frontend-only messaging experience with groups, reactions and shared media.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D1A",
+  "theme_color": "#080D1A",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
